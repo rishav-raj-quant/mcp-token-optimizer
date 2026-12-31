@@ -1,8 +1,8 @@
 class SemanticCache:
     """
     Stores previous queries and their responses.
-    Uses TF-IDF/Jaccard similarity to determine if a incoming query is a semantic match.
-    If yes, returns the cached response, saving 100% of tokens.
+    Uses Jaccard overlap between unique word sets to find a similar previous query.
+    This is a lexical heuristic, not an embedding-based semantic match.
     """
     def __init__(self, threshold: float = 0.85):
         self.threshold = threshold
@@ -55,8 +55,7 @@ class SemanticCache:
             return {
                 "hit": True,
                 "response": best_match["response"],
-                "similarity_score": round(best_score, 3),
-                "saved_tokens_percentage": 100.0
+                "similarity_score": round(best_score, 3)
             }
             
         return {
