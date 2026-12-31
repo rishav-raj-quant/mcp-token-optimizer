@@ -4,39 +4,21 @@ import json
 from mcp.server.fastmcp import FastMCP
 
 # Initialize FastMCP Server
-mcp = FastMCP("Token-Optimizer")
+mcp = FastMCP("TokenForge")
 
-# Import our modular optimizers
-# (We add try/except so that it can run even if not installed in path yet)
-try:
-    from token_forge.optimizers.cache_aligner import CacheAligner
-    from token_forge.optimizers.semantic import SemanticCompressor
-    from token_forge.optimizers.code_ast import CodeASTMinifier
-    from token_forge.optimizers.logs import LogCondenser
-    from token_forge.optimizers.data_format import DataMinifier
-    from token_forge.optimizers.chat_history import ChatHistorySummarizer
-    from token_forge.optimizers.stopwords import StopwordStripper
-    from token_forge.optimizers.rag_filter import RAGFilter
-    from token_forge.optimizers.xml_minifier import XMLMinifier
-    from token_forge.optimizers.semantic_cache import SemanticCache
-    from token_forge.optimizers.model_router import ModelRouter
-    from token_forge.optimizers.tool_pruner import ToolPruner
-    from token_forge.optimizers.system_prompt import SystemPromptMinifier
-except ImportError:
-    # Local relative import fallback if executed from local directory
-    from token_forge.optimizers.cache_aligner import CacheAligner
-    from token_forge.optimizers.semantic import SemanticCompressor
-    from token_forge.optimizers.code_ast import CodeASTMinifier
-    from token_forge.optimizers.logs import LogCondenser
-    from token_forge.optimizers.data_format import DataMinifier
-    from token_forge.optimizers.chat_history import ChatHistorySummarizer
-    from token_forge.optimizers.stopwords import StopwordStripper
-    from token_forge.optimizers.rag_filter import RAGFilter
-    from token_forge.optimizers.xml_minifier import XMLMinifier
-    from token_forge.optimizers.semantic_cache import SemanticCache
-    from token_forge.optimizers.model_router import ModelRouter
-    from token_forge.optimizers.tool_pruner import ToolPruner
-    from token_forge.optimizers.system_prompt import SystemPromptMinifier
+from token_forge.optimizers.cache_aligner import CacheAligner
+from token_forge.optimizers.semantic import SemanticCompressor
+from token_forge.optimizers.code_ast import CodeASTMinifier
+from token_forge.optimizers.logs import LogCondenser
+from token_forge.optimizers.data_format import DataMinifier
+from token_forge.optimizers.chat_history import ChatHistorySummarizer
+from token_forge.optimizers.stopwords import StopwordStripper
+from token_forge.optimizers.rag_filter import RAGFilter
+from token_forge.optimizers.xml_minifier import XMLMinifier
+from token_forge.optimizers.semantic_cache import SemanticCache
+from token_forge.optimizers.model_router import ModelRouter
+from token_forge.optimizers.tool_pruner import ToolPruner
+from token_forge.optimizers.system_prompt import SystemPromptMinifier
 
 # Instantiate optimization engines
 aligner = CacheAligner()
@@ -56,8 +38,8 @@ system_minifier = SystemPromptMinifier()
 @mcp.tool()
 def align_prompt_cache(text: str, format_style: str = "markdown", target_block_tokens: int = 1024) -> str:
     """
-    Pads prompt strings to align exactly to LLM cache block boundaries (typically 1024 tokens).
-    Prevents prompt cache invalidation by ensuring identical prefix token lengths.
+    Adds comment padding until the selected tokenizer count reaches a target block boundary.
+    This is an experiment; token alignment does not guarantee a provider cache hit.
     
     Args:
         text: The prompt or context text to align.
