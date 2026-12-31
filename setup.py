@@ -3,9 +3,10 @@ from setuptools import setup, find_packages
 setup(
     name="token_forge",
     version="1.0.0",
-    description="The Ultimate LLM Token Optimization Suite & MCP Server",
-    author="Rishabh",
+    description="Prompt and context optimization utilities with an MCP server",
+    author="Rishav Raj",
     packages=find_packages(),
+    py_modules=["mcp_server"],
     install_requires=[
         "mcp>=0.1.0",
         "fastapi>=0.100.0",
@@ -15,7 +16,7 @@ setup(
     ],
     entry_points={
         "console_scripts": [
-            "tokenforge-mcp=token_forge.mcp_server:main",
+            "tokenforge-mcp=mcp_server:main",
             "tokenforge-dashboard=token_forge.dashboard.app:main"
         ]
     },
