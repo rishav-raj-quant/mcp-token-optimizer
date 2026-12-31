@@ -140,7 +140,7 @@ def optimize_rag_chunks(chunks_json: str, similarity_threshold: float = 0.65, mi
 def route_model(query: str) -> str:
     """
     Evaluates query complexity and recommends the optimal LLM tier (cheap vs flagship).
-    Saves API costs by routing simple classification/lookup queries to small models.
+    Returns a tier recommendation based on query length and keyword rules; it does not route or call a model.
     
     Args:
         query: Incoming user query.
