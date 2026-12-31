@@ -3,9 +3,9 @@ import tiktoken
 
 class CacheAligner:
     """
-    Pads a context string with comments to align it exactly with 1024-token cache boundaries.
-    Prevents cache invalidation by keeping the prefix token counts identical across dynamic queries.
-    Uses character-efficient '. ' sequences within comments to achieve exact token counts.
+    Adds comment padding to reach a configured token-count boundary for experiments.
+    Token alignment alone does not guarantee a cache hit; provider-specific prompt-cache
+    rules, prefix stability and minimum cache sizes still apply.
     """
     def __init__(self, target_block_tokens: int = 1024, format_style: str = "markdown", tokenizer_name: str = "cl100k_base"):
         self.target_block_tokens = target_block_tokens
